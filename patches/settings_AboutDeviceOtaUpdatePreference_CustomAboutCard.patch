@@ -1,0 +1,892 @@
+--- a/com/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference.smali
++++ b/com/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference.smali
+@@ -1661,7 +1661,7 @@
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-eqz v0, :cond_26
++    if-eqz v0, :cond_2a
+ 
+     const/16 v1, 0x10
+ 
+@@ -1691,11 +1691,15 @@
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_26
++    if-nez v1, :cond_2a
++
++    iget v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mCount:I
++
++    if-lez v1, :cond_2a
+ 
+     invoke-direct {p0, v0, p1}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->applyUpdateFindEndDrawable(Landroid/widget/Button;F)V
+ 
+-    :cond_26
++    :cond_2a
+     return-void
+ .end method
+ 
+@@ -2427,9 +2431,20 @@
+ .method private final bindTopVideoPlaceholderAndMask()V
+     .registers 4
+ 
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++
++    invoke-static {v0}, Lcom/oplus/settings/widget/preference/CustomAboutBannerController;->isCustomActive(Landroid/content/Context;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_9
++
++    return-void
++
++    :cond_9
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopBg:Landroid/widget/ImageView;
+ 
+-    if-eqz v0, :cond_14
++    if-eqz v0, :cond_1d
+ 
+     const/4 v1, 0x0
+ 
+@@ -2445,7 +2460,7 @@
+ 
+     invoke-direct {p0, v0, v1, v2}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->applyPreloadedDrawable(Landroid/widget/ImageView;ILkotlin/jvm/functions/Function1;)V
+ 
+-    :cond_14
++    :cond_1d
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->bindTopVideoMaskIfNeeded()V
+ 
+     return-void
+@@ -5143,18 +5158,29 @@
+ .method private final setupTopVideo()V
+     .registers 3
+ 
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++
++    invoke-static {v0}, Lcom/oplus/settings/widget/preference/CustomAboutBannerController;->isCustomActive(Landroid/content/Context;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_9
++
++    return-void
++
++    :cond_9
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopVideoBg:Landroid/view/TextureView;
+ 
+-    if-nez v0, :cond_5
++    if-nez v0, :cond_e
+ 
+-    goto :goto_9
++    goto :goto_12
+ 
+-    :cond_5
++    :cond_e
+     const/4 v1, 0x0
+ 
+     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_9
++    :goto_12
+     const-string v0, "AboutDeviceOtaUpdatePreference"
+ 
+     const-string/jumbo v1, "setupVideoFirstTime"
+@@ -5163,11 +5189,11 @@
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopVideoBg:Landroid/view/TextureView;
+ 
+-    if-nez v0, :cond_16
++    if-nez v0, :cond_1f
+ 
+     return-void
+ 
+-    :cond_16
++    :cond_1f
+     new-instance v1, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$setupTopVideo$1;
+ 
+     invoke-direct {v1, p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$setupTopVideo$1;-><init>(Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;)V
+@@ -5382,75 +5408,81 @@
+     invoke-virtual {v0, v4}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+     :goto_79
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++
++    iget-object v4, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mColorEasterEggLogo:Landroid/widget/ImageView;
++
++    invoke-static {v0, v4}, Lcom/oplus/settings/widget/preference/NewAboutCardHelper;->hideEasterEggLogoIfEnabled(Landroid/content/Context;Landroid/widget/ImageView;)Z
++
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopVideoBg:Landroid/view/TextureView;
+ 
+-    if-nez v0, :cond_7e
++    if-nez v0, :cond_85
+ 
+-    goto :goto_81
++    goto :goto_88
+ 
+-    :cond_7e
++    :cond_85
+     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_81
++    :goto_88
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceVideoMask:Landroid/widget/ImageView;
+ 
+-    if-nez v0, :cond_86
++    if-nez v0, :cond_8d
+ 
+-    goto :goto_99
++    goto :goto_a0
+ 
+-    :cond_86
++    :cond_8d
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->shouldShowTopVideoMask()Z
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_8e
++    if-nez v1, :cond_95
+ 
+-    :goto_8c
++    :goto_93
+     move v1, v3
+ 
+-    goto :goto_96
++    goto :goto_9d
+ 
+-    :cond_8e
+-    if-eqz p1, :cond_95
++    :cond_95
++    if-eqz p1, :cond_9c
+ 
+     iget-boolean v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mTopVideoIsWithMask:Z
+ 
+-    if-nez v1, :cond_95
++    if-nez v1, :cond_9c
+ 
+-    goto :goto_8c
++    goto :goto_93
+ 
+-    :cond_95
++    :cond_9c
+     move v1, v2
+ 
+-    :goto_96
++    :goto_9d
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :goto_99
++    :goto_a0
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopBg:Landroid/widget/ImageView;
+ 
+-    if-nez v0, :cond_9e
++    if-nez v0, :cond_a5
+ 
+-    goto :goto_a6
++    goto :goto_ad
+ 
+-    :cond_9e
+-    if-eqz p1, :cond_a2
++    :cond_a5
++    if-eqz p1, :cond_a9
+ 
+     move v1, v3
+ 
+-    goto :goto_a3
++    goto :goto_aa
+ 
+-    :cond_a2
++    :cond_a9
+     move v1, v2
+ 
+-    :goto_a3
++    :goto_aa
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :goto_a6
++    :goto_ad
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->isConfidentialOOSExport()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_c1
++    if-nez v0, :cond_c8
+ 
+     const/4 v0, 0x1
+ 
+@@ -5458,7 +5490,7 @@
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopBg:Landroid/widget/ImageView;
+ 
+-    if-eqz v0, :cond_c4
++    if-eqz v0, :cond_cb
+ 
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->resolveTopVideoLastFrameResId()I
+ 
+@@ -5470,94 +5502,94 @@
+ 
+     invoke-direct {p0, v0, v1, v4}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->applyPreloadedDrawable(Landroid/widget/ImageView;ILkotlin/jvm/functions/Function1;)V
+ 
+-    goto :goto_c4
++    goto :goto_cb
+ 
+-    :cond_c1
++    :cond_c8
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->getTopDrawableBg()V
+ 
+-    :cond_c4
+-    :goto_c4
++    :cond_cb
++    :goto_cb
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceLogo:Landroid/widget/ImageView;
+ 
+-    if-nez v0, :cond_c9
++    if-nez v0, :cond_d0
+ 
+-    goto :goto_d1
++    goto :goto_d8
+ 
+-    :cond_c9
+-    if-eqz p1, :cond_cd
++    :cond_d0
++    if-eqz p1, :cond_d4
+ 
+     move v1, v3
+ 
+-    goto :goto_ce
++    goto :goto_d5
+ 
+-    :cond_cd
++    :cond_d4
+     move v1, v2
+ 
+-    :goto_ce
++    :goto_d5
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :goto_d1
+-    if-eqz p1, :cond_e4
++    :goto_d8
++    if-eqz p1, :cond_eb
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
+ 
+-    if-nez v0, :cond_d8
++    if-nez v0, :cond_df
+ 
+-    goto :goto_db
++    goto :goto_e2
+ 
+-    :cond_d8
++    :cond_df
+     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_db
++    :goto_e2
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-nez v0, :cond_e0
++    if-nez v0, :cond_e7
+ 
+-    goto :goto_e9
++    goto :goto_f0
+ 
+-    :cond_e0
++    :cond_e7
+     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
+ 
+-    goto :goto_e9
++    goto :goto_f0
+ 
+-    :cond_e4
++    :cond_eb
+     iget v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mCount:I
+ 
+     invoke-direct {p0, v0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->updateFindNewer(I)V
+ 
+-    :goto_e9
++    :goto_f0
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mModelName:Landroid/widget/TextView;
+ 
+-    if-nez v0, :cond_ee
++    if-nez v0, :cond_f5
+ 
+-    goto :goto_f6
++    goto :goto_fd
+ 
+-    :cond_ee
+-    if-eqz p1, :cond_f2
++    :cond_f5
++    if-eqz p1, :cond_f9
+ 
+     move v1, v3
+ 
+-    goto :goto_f3
++    goto :goto_fa
+ 
+-    :cond_f2
++    :cond_f9
+     move v1, v2
+ 
+-    :goto_f3
++    :goto_fa
+     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_f6
++    :goto_fd
+     iget-object p0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mModelBuildNumber:Landroid/widget/TextView;
+ 
+-    if-nez p0, :cond_fb
++    if-nez p0, :cond_102
+ 
+     return-void
+ 
+-    :cond_fb
+-    if-eqz p1, :cond_fe
++    :cond_102
++    if-eqz p1, :cond_105
+ 
+     move v2, v3
+ 
+-    :cond_fe
++    :cond_105
+     invoke-virtual {p0, v2}, Landroid/view/View;->setVisibility(I)V
+ 
+     return-void
+@@ -5667,25 +5699,36 @@
+ .method private final showTopVideoLastFrame()V
+     .registers 5
+ 
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++
++    invoke-static {v0}, Lcom/oplus/settings/widget/preference/CustomAboutBannerController;->isCustomActive(Landroid/content/Context;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_9
++
++    return-void
++
++    :cond_9
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopBg:Landroid/widget/ImageView;
+ 
+     const/4 v1, 0x0
+ 
+-    if-nez v0, :cond_6
++    if-nez v0, :cond_f
+ 
+-    goto :goto_9
++    goto :goto_12
+ 
+-    :cond_6
++    :cond_f
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :goto_9
++    :goto_12
+     const/4 v0, 0x1
+ 
+     invoke-direct {p0, v0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->updateTopVideoMaskVisibility(Z)V
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopBg:Landroid/widget/ImageView;
+ 
+-    if-eqz v0, :cond_1d
++    if-eqz v0, :cond_26
+ 
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->resolveTopVideoLastFrameResId()I
+ 
+@@ -5697,96 +5740,96 @@
+ 
+     invoke-direct {p0, v0, v2, v3}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->applyPreloadedDrawable(Landroid/widget/ImageView;ILkotlin/jvm/functions/Function1;)V
+ 
+-    :cond_1d
++    :cond_26
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceTopVideoBg:Landroid/view/TextureView;
+ 
+     const/4 v2, 0x4
+ 
+-    if-nez v0, :cond_23
++    if-nez v0, :cond_2c
+ 
+-    goto :goto_26
++    goto :goto_2f
+ 
+-    :cond_23
++    :cond_2c
+     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_26
++    :goto_2f
+     invoke-static {}, Lcom/oplus/settings/utils/OOSUtils;->isOHExportVersionNotLargeFolded()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_3b
++    if-eqz v0, :cond_44
+ 
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->isConfidentialOOSExport()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_3b
++    if-eqz v0, :cond_44
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mEmptyAnimView:Lcom/oplus/anim/EffectiveAnimationView;
+ 
+-    if-nez v0, :cond_37
++    if-nez v0, :cond_40
+ 
+-    goto :goto_43
++    goto :goto_4c
+ 
+-    :cond_37
++    :cond_40
+     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+ 
+-    goto :goto_43
++    goto :goto_4c
+ 
+-    :cond_3b
++    :cond_44
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceEasterEggVideoBg:Landroid/view/TextureView;
+ 
+-    if-nez v0, :cond_40
++    if-nez v0, :cond_49
+ 
+-    goto :goto_43
++    goto :goto_4c
+ 
+-    :cond_40
++    :cond_49
+     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_43
++    :goto_4c
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mColorEasterEggLogo:Landroid/widget/ImageView;
+ 
+-    if-nez v0, :cond_48
++    if-nez v0, :cond_51
+ 
+-    goto :goto_4d
++    goto :goto_56
+ 
+-    :cond_48
++    :cond_51
+     const/16 v2, 0x8
+ 
+     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :goto_4d
++    :goto_56
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceLogo:Landroid/widget/ImageView;
+ 
+-    if-nez v0, :cond_52
++    if-nez v0, :cond_5b
+ 
+-    goto :goto_55
++    goto :goto_5e
+ 
+-    :cond_52
++    :cond_5b
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :goto_55
++    :goto_5e
+     iget v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mCount:I
+ 
+     invoke-direct {p0, v0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->updateFindNewer(I)V
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mModelName:Landroid/widget/TextView;
+ 
+-    if-nez v0, :cond_5f
++    if-nez v0, :cond_68
+ 
+-    goto :goto_62
++    goto :goto_6b
+ 
+-    :cond_5f
++    :cond_68
+     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_62
++    :goto_6b
+     iget-object p0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mModelBuildNumber:Landroid/widget/TextView;
+ 
+-    if-nez p0, :cond_67
++    if-nez p0, :cond_70
+ 
+     return-void
+ 
+-    :cond_67
++    :cond_70
+     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
+ 
+     return-void
+@@ -5795,35 +5838,48 @@
+ .method private final startLogoFadeInAnimation()V
+     .registers 3
+ 
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++
++    iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mColorEasterEggLogo:Landroid/widget/ImageView;
++
++    invoke-static {v0, v1}, Lcom/oplus/settings/widget/preference/NewAboutCardHelper;->hideEasterEggLogoIfEnabled(Landroid/content/Context;Landroid/widget/ImageView;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_b
++
++    return-void
++
++    :cond_b
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mColorEasterEggLogo:Landroid/widget/ImageView;
+ 
+-    if-eqz v0, :cond_1d
++    if-eqz v0, :cond_28
+ 
+     iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mLogoFadeInAnimator:Landroid/animation/ObjectAnimator;
+ 
+-    if-eqz v1, :cond_b
++    if-eqz v1, :cond_16
+ 
+     invoke-virtual {v1}, Landroid/animation/Animator;->cancel()V
+ 
+-    :cond_b
++    :cond_16
+     const/4 v1, 0x0
+ 
+     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+ 
+     iget-object p0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mLogoFadeInAnimator:Landroid/animation/ObjectAnimator;
+ 
+-    if-eqz p0, :cond_16
++    if-eqz p0, :cond_21
+ 
+     invoke-virtual {p0}, Landroid/animation/ObjectAnimator;->start()V
+ 
+-    :cond_16
++    :cond_21
+     const-string p0, "AboutDeviceOtaUpdatePreference"
+ 
+     const-string v0, "Logo fade in animation started"
+ 
+     invoke-static {p0, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    :cond_1d
++    :cond_28
+     return-void
+ .end method
+ 
+@@ -5836,21 +5892,36 @@
+ 
+     if-eqz v0, :cond_8
+ 
+-    goto/16 :goto_74
++    goto/16 :goto_81
+ 
+     :cond_8
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++
++    iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
++
++    iget-object v2, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
++
++    invoke-static {v0, v1, v2}, Lcom/oplus/settings/widget/preference/NewAboutCardHelper;->hideButtonsIfEnabled(Landroid/content/Context;Landroid/widget/TextView;Landroid/widget/Button;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_15
++
++    return-void
++
++    :cond_15
+     const/4 v0, 0x0
+ 
+-    if-lez p1, :cond_d
++    if-lez p1, :cond_1a
+ 
+     const/4 v1, 0x1
+ 
+-    goto :goto_e
++    goto :goto_1b
+ 
+-    :cond_d
++    :cond_1a
+     move v1, v0
+ 
+-    :goto_e
++    :goto_1b
+     new-instance v2, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+@@ -5875,35 +5946,35 @@
+ 
+     const/4 v3, 0x0
+ 
+-    if-eqz v1, :cond_75
++    if-eqz v1, :cond_82
+ 
+     iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
+ 
+-    if-nez v1, :cond_32
++    if-nez v1, :cond_3f
+ 
+-    goto :goto_35
++    goto :goto_42
+ 
+-    :cond_32
++    :cond_3f
+     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_35
++    :goto_42
+     iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-nez v1, :cond_3a
++    if-nez v1, :cond_47
+ 
+-    goto :goto_3d
++    goto :goto_4a
+ 
+-    :cond_3a
++    :cond_47
+     invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :goto_3d
++    :goto_4a
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-nez v0, :cond_42
++    if-nez v0, :cond_4f
+ 
+-    goto :goto_4e
++    goto :goto_5b
+ 
+-    :cond_42
++    :cond_4f
+     iget-object v1, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
+ 
+     const v2, 0x7f150071
+@@ -5914,16 +5985,16 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+-    :goto_4e
++    :goto_5b
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->isConfidentialOOSExport()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_68
++    if-eqz v0, :cond_75
+ 
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-eqz v0, :cond_61
++    if-eqz v0, :cond_6e
+ 
+     iget-object v1, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
+ 
+@@ -5933,17 +6004,17 @@
+ 
+     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
+ 
+-    :cond_61
++    :cond_6e
+     iget-object p1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-eqz p1, :cond_68
++    if-eqz p1, :cond_75
+ 
+     invoke-virtual {p1, v3, v3, v3, v3}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+ 
+-    :cond_68
++    :cond_75
+     iget-object p1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    if-eqz p1, :cond_74
++    if-eqz p1, :cond_81
+ 
+     new-instance v0, Lcom/oplus/settings/widget/preference/g;
+ 
+@@ -5951,32 +6022,33 @@
+ 
+     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+ 
+-    :cond_74
+-    :goto_74
++    :cond_81
++    :goto_81
+     return-void
+ 
+-    :cond_75
++    :cond_82
+     iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
+ 
+-    if-nez v1, :cond_7a
++    if-eqz v1, :cond_89
+ 
+-    goto :goto_7d
++    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+ 
+-    :cond_7a
+-    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
++    :cond_89
++    iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+ 
+-    :goto_7d
+-    invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->isConfidentialOOSExport()Z
++    if-eqz v1, :cond_ae
+ 
+-    move-result v1
++    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+ 
+-    if-eqz v1, :cond_90
++    iget-object v4, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
+ 
+-    iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
++    const v2, 0x7f15006b
+ 
+-    if-eqz v1, :cond_90
++    invoke-virtual {v4, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+-    iget-object v4, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+     invoke-virtual {v4, p1}, Landroid/content/Context;->getColor(I)I
+ 
+@@ -5984,35 +6056,15 @@
+ 
+     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setTextColor(I)V
+ 
+-    :cond_90
+-    iget-object p1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
+-
+-    if-nez p1, :cond_95
++    invoke-virtual {v1, v3, v3, v3, v3}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+ 
+-    goto :goto_98
++    new-instance p1, Lcom/oplus/settings/widget/preference/g;
+ 
+-    :cond_95
+-    invoke-virtual {p1, v2}, Landroid/view/View;->setVisibility(I)V
++    invoke-direct {p1, p0}, Lcom/oplus/settings/widget/preference/g;-><init>(Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;)V
+ 
+-    :goto_98
+-    iget-object p1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
+-
+-    if-nez p1, :cond_9d
+-
+-    goto :goto_a9
+-
+-    :cond_9d
+-    iget-object v1, p0, Lcom/oplus/settings/widget/preference/SettingJumpPreference;->mContext:Landroid/content/Context;
++    invoke-virtual {v1, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+ 
+-    const v2, 0x7f15006b
+-
+-    invoke-virtual {v1, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+-
+-    :goto_a9
++    :cond_ae
+     iget-object p0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mOplusOSVersionForUi:Ljava/lang/String;
+ 
+     const-string/jumbo p1, "mOplusOSVersionForUi"
+@@ -6204,6 +6256,8 @@
+ 
+     invoke-static {v0, v1}, Lcom/oplus/settings/utils/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
+ 
++    invoke-static {}, Lcom/oplus/settings/widget/preference/CustomAboutBannerController;->releaseActive()V
++
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->releaseAllMediaPlayers()V
+ 
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->releaseAllAnimations()V
+@@ -6710,62 +6764,72 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+ 
++    iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateTxt:Landroid/widget/TextView;
++
++    iget-object v1, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mUpdateFind:Landroid/widget/Button;
++
++    invoke-static {p0, p1, v0, v1}, Lcom/oplus/settings/widget/preference/NewAboutCardHelper;->apply(Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;Landroidx/preference/PreferenceViewHolder;Landroid/widget/TextView;Landroid/widget/Button;)V
++
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->isRealmeOS()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_1d4
++    if-eqz p1, :cond_1db
+ 
+     iget-object p0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mAboutDeviceLogo:Landroid/widget/ImageView;
+ 
+-    if-eqz p0, :cond_1d4
++    if-eqz p0, :cond_1db
+ 
+     const p1, 0x7f080802
+ 
+     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
+ 
+-    :cond_1d4
++    :cond_1db
+     return-void
+ .end method
+ 
+ .method public final restoreTopVideoIfPaused()V
+     .registers 3
+ 
++    invoke-static {}, Lcom/oplus/settings/widget/preference/CustomAboutBannerController;->resumeActive()V
++
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mVideoState:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;
+ 
+     sget-object v1, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;->PAUSED:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;
+ 
+-    if-eq v0, v1, :cond_a
++    if-eq v0, v1, :cond_d
+ 
+     sget-object v1, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;->COMPLETED:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;
+ 
+-    if-ne v0, v1, :cond_13
++    if-ne v0, v1, :cond_16
+ 
+-    :cond_a
++    :cond_d
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->isSupportTopVideo()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_13
++    if-eqz v0, :cond_16
+ 
+     invoke-direct {p0}, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->showTopVideoLastFrame()V
+ 
+-    :cond_13
++    :cond_16
+     return-void
+ .end method
+ 
+ .method public final setVideoStatePause()V
+     .registers 3
+ 
++    invoke-static {}, Lcom/oplus/settings/widget/preference/CustomAboutBannerController;->pauseActive()V
++
+     iget-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mVideoState:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;
+ 
+     sget-object v1, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;->EASTER_EGG_PLAYING:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;
+ 
+-    if-ne v0, v1, :cond_7
++    if-ne v0, v1, :cond_a
+ 
+     return-void
+ 
+-    :cond_7
++    :cond_a
+     sget-object v0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;->PAUSED:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;
+ 
+     iput-object v0, p0, Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference;->mVideoState:Lcom/oplus/settings/widget/preference/AboutDeviceOtaUpdatePreference$VideoPlayState;

@@ -1,0 +1,17 @@
+# Enable CPU boost: lift WALT smart_freq IPC frequency ceilings
+# persist.sys.oplus.cpu_boost is synced from Settings.Global.cos17_cpu_boost_enable by services.jar
+on property:persist.sys.oplus.cpu_boost=1
+    write /proc/sys/walt/cluster0/smart_freq/ipc_freq_levels "2147483647 2147483647 2147483647 2147483647 2147483647"
+    write /proc/sys/walt/cluster1/smart_freq/ipc_freq_levels "2147483647 2147483647 2147483647 2147483647 2147483647"
+
+on property:persist.sys.oplus.cpu_boost=0
+    write /proc/sys/walt/cluster0/smart_freq/ipc_freq_levels "2400000 2400000 2700000 3000000 2147483647"
+    write /proc/sys/walt/cluster1/smart_freq/ipc_freq_levels "3513600 3800000 4100000 4200000 2147483647"
+
+on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1 && property:persist.sys.oplus.cpu_boost=1
+    write /proc/sys/walt/cluster0/smart_freq/ipc_freq_levels "2147483647 2147483647 2147483647 2147483647 2147483647"
+    write /proc/sys/walt/cluster1/smart_freq/ipc_freq_levels "2147483647 2147483647 2147483647 2147483647 2147483647"
+
+on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1 && property:persist.sys.oplus.cpu_boost=0
+    write /proc/sys/walt/cluster0/smart_freq/ipc_freq_levels "2400000 2400000 2700000 3000000 2147483647"
+    write /proc/sys/walt/cluster1/smart_freq/ipc_freq_levels "3513600 3800000 4100000 4200000 2147483647"
