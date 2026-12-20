@@ -124,7 +124,7 @@
 
     new-instance v1, Ljava/io/FileInputStream;
 
-    const-string v2, "/system/media/audio/ui/Effect_Tick.ogg"
+    const-string v2, "/system/media/audio/ui/Dada_Slider_Edge.ogg"
 
     invoke-direct {v1, v2}, Ljava/io/FileInputStream;-><init>(Ljava/lang/String;)V
 
@@ -158,7 +158,7 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "load Effect_Tick id="
+    const-string v4, "load Dada_Slider_Edge id="
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

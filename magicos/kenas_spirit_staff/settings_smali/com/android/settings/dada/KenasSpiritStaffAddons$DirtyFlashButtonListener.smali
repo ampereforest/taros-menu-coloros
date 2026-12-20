@@ -7,16 +7,16 @@
 
 
 # instance fields
-.field private final mContext:Landroid/content/Context;
+.field private final target:Lcom/android/settings/dada/DirtyFlashPreference;
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;)V
+.method public constructor <init>(Lcom/android/settings/dada/DirtyFlashPreference;)V
     .registers 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;->mContext:Landroid/content/Context;
+    iput-object p1, p0, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;->target:Lcom/android/settings/dada/DirtyFlashPreference;
 
     return-void
 .end method
@@ -30,17 +30,10 @@
 
     if-ne p1, v0, :cond_16
 
-    iget-object v0, p0, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;->mContext:Landroid/content/Context;
+    iget-object v0, p0, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;->target:Lcom/android/settings/dada/DirtyFlashPreference;
 
-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-
-    move-result-object v0
-
-    const-string v1, "dada_pkgclean_request"
-
-    const/4 v2, 0x1
-
-    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Lcom/android/settings/dada/DirtyFlashPreference;->save(Z)Z
 
     :cond_16
     const/4 v0, 0x0

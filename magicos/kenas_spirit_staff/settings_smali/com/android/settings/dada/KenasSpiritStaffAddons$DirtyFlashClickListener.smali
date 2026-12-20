@@ -3,7 +3,7 @@
 .source "KenasSpiritStaffAddons.java"
 
 # interfaces
-.implements Landroidx/preference/Preference$e;
+.implements Landroidx/preference/Preference$d;
 
 
 # instance fields
@@ -21,22 +21,25 @@
 
 
 # virtual methods
-.method public onPreferenceClick(Landroidx/preference/Preference;)Z
-    .registers 12
-
-    invoke-virtual {p1}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    instance-of v1, v0, Landroid/app/Activity;
-
-    if-nez v1, :cond_a
-
-    const/4 v0, 0x0
-
+.method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
+    .locals 10
+    check-cast p1, Lcom/android/settings/dada/DirtyFlashPreference;
+    check-cast p2, Ljava/lang/Boolean;
+    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+    move-result v0
+    if-nez v0, :confirm
+    invoke-virtual {p1, v0}, Lcom/android/settings/dada/DirtyFlashPreference;->save(Z)Z
+    move-result v0
     return v0
 
-    :cond_a
+    :confirm
+    iget-object v7, p1, Lcom/android/settings/dada/DirtyFlashPreference;->widget:Landroid/view/View;
+    if-nez v7, :bound
+    const/4 v0, 0x0
+    return v0
+    :bound
+    invoke-virtual {p1}, Landroidx/preference/Preference;->getContext()Landroid/content/Context;
+    move-result-object v0
     iget-object v1, p0, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashClickListener;->mPopup:Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup;
 
     if-eqz v1, :cond_13
@@ -44,18 +47,6 @@
     invoke-virtual {v1}, Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup;->dismiss()V
 
     :cond_13
-    move-object v1, v0
-
-    check-cast v1, Landroid/app/Activity;
-
-    invoke-virtual {v1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
-
-    move-result-object v7
-
     new-instance v1, Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup;
 
     sget-object v2, Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup$ThemeMode;->FOLLOW_SYSTEM_NORMAL:Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup$ThemeMode;
@@ -146,7 +137,7 @@
 
     new-instance v3, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;
 
-    invoke-direct {v3, v0}, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;-><init>(Landroid/content/Context;)V
+    invoke-direct {v3, p1}, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashButtonListener;-><init>(Lcom/android/settings/dada/DirtyFlashPreference;)V
 
     invoke-virtual {v1, v3}, Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup;->setOnButtonClickListener(Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup$OnButtonClickListener;)Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup;
 
@@ -186,5 +177,6 @@
 
     invoke-virtual {v1}, Lcom/hihonor/uikit/hnfollowhandpopup/widget/HnFollowHandPopup;->show()V
 
+    const/4 v2, 0x0
     return v2
 .end method

@@ -97,19 +97,15 @@
     invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$d;)V
     invoke-virtual {v2, v3}, Landroidx/preference/PreferenceGroup;->Q(Landroidx/preference/Preference;)Z
 
-    new-instance v3, Lcom/hihonor/settingslib/preference/ArrowPreference;
-    invoke-direct {v3, v0}, Lcom/hihonor/settingslib/preference/ArrowPreference;-><init>(Landroid/content/Context;)V
+    new-instance v3, Lcom/android/settings/dada/DirtyFlashPreference;
+    invoke-direct {v3, v0}, Lcom/android/settings/dada/DirtyFlashPreference;-><init>(Landroid/content/Context;)V
     const-string v4, "kena_dirty_flash"
     invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
     const-string v4, "Dirty flash workaround"
     invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
-    const-string v4, "Clear package cache and reboot"
-    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
-    const/4 v4, 0x0
-    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setPersistent(Z)V
     new-instance v4, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashClickListener;
     invoke-direct {v4}, Lcom/android/settings/dada/KenasSpiritStaffAddons$DirtyFlashClickListener;-><init>()V
-    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setOnPreferenceClickListener(Landroidx/preference/Preference$e;)V
+    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setOnPreferenceChangeListener(Landroidx/preference/Preference$d;)V
     invoke-virtual {v2, v3}, Landroidx/preference/PreferenceGroup;->Q(Landroidx/preference/Preference;)Z
 
     invoke-virtual {p0, v1}, Lcom/hihonor/settingslib/SettingsPreferenceFragment;->setPreferenceScreen(Landroidx/preference/PreferenceScreen;)V

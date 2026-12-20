@@ -20,7 +20,13 @@ rest of MagicOS Settings. The patch touches dex code only: `resources.arsc` is n
   limits, so the edge feels the same as on the Display & brightness slider.
   - The intermediate 50 MB steps stay silent.
   - The haptic is skipped when *Haptic feedback* is turned off in Settings.
-  - Each edge also plays a short tick sound (`EdgeSound`, `SoundPool`, system-sound stream).
+  - Each edge plays a 110 ms chime through `EdgeSound` and `SoundPool`.
+    Install `Dada_Slider_Edge.ogg` in `/system/media/audio/ui/` with mode 0644 and the system file label.
+    Generate it from your own 48 kHz system audio asset with the following command.
+
+    ```sh
+    ffmpeg -i InCallNotification.ogg -af "asetrate=60476,aresample=48000,atrim=duration=0.110,afade=t=in:d=0.005,afade=t=out:st=0.062:d=0.048,volume=0.55" -map_metadata -1 -c:a libvorbis -q:a 6 Dada_Slider_Edge.ogg
+    ```
     The sound follows the ringer mode: it is silent in vibrate and silent mode, and it plays at
     most once every 160 ms. The builder also hooks `HwSeekBar.W(Z)`, the uikit slider's limit
     handler, so other Honor sliders in Settings get the same sound with their edge haptic.
@@ -28,20 +34,20 @@ rest of MagicOS Settings. The patch touches dex code only: `resources.arsc` is n
   `Settings.Global cos17_disable_cutout` (`0`/`1`). A system-side helper turns the runtime overlay
   in `overlay/cutoutoff/` on or off with `OverlayManager.setEnabled`, so apps can draw over the
   punch-hole area without a reboot.
-- **Dirty flash workaround**: entry below *Disable cutout*. It opens the same follow-hand popup as
-  the eBook mode tile: *Do workaround & reboot now?* with *Not now* and *Yes & reboot*.
-  - *Yes & reboot* writes `Settings.Global dada_pkgclean_request=1`. A system-side helper sets
-    `sys.magicos.dada.pkgclean=1`.
-  - `backend/init/kena_pkgclean.rc` then deletes `/data/system/package_cache` (stale parsed
-    packages after flashing over an older build), recreates it, and reboots with reason
-    `reboot,pkgclean`.
-  - *Not now* closes the popup and changes nothing.
+- **Dirty flash workaround** uses the switch below *Disable cutout*. Its popup follows the switch widget.
+  - Turning it on asks *Do workaround & reboot now?* The switch stays off until you confirm.
+  - *Not now* dismisses the popup without writing a setting.
+  - *Yes & reboot* saves `dada_pkgclean_done=1` and sends `dada_pkgclean_request=1` through Settings.Global.
+    The system helper triggers `backend/init/kena_pkgclean.rc` to clear the package cache and reboot.
+  - After confirmation the subtitle reads *Dirty flash workaround has been done for this version*.
+    Turn the switch off to clear the marker and allow another confirmation. The marker records the confirmation,
+    not an independent check of cache deletion. It persists until reset.
 
 ## Layout
 
 | Path | Purpose |
 | :--- | :--- |
-| `settings_smali/com/android/settings/dada/` | `KenasSpiritStaffHelper` (adds the entry), `KenasSpiritStaffFragment` (page), `KenasSpiritStaffPreference` (switch, slider, summary, edge haptic), `KenasSpiritStaffAddons$*` (cutout switch, dirty-flash popup), `EdgeSound` (edge tick sound) |
+| `settings_smali/com/android/settings/dada/` | `KenasSpiritStaffHelper` (adds the entry), `KenasSpiritStaffFragment` (page), `KenasSpiritStaffPreference` (switch, slider, summary, edge haptic), `KenasSpiritStaffAddons$*` (cutout switch, dirty-flash popup), `DirtyFlashPreference` (switch state and anchor), `EdgeSound` (edge tick sound) |
 | `overlay/cutoutoff/` | Source of the runtime (non-static) overlay that empties `config_mainBuiltInDisplayCutout`. Build it with `aapt2` and sign it like any overlay. |
 | `backend/init/kena_pkgclean.rc` | Init action for the dirty-flash workaround |
 | `backend/daemons/dada_memkiller_ctl.c` | One-shot C helper. It reads the two properties, computes the LMKD minfree levels and sets `sys.lmk.minfree_levels`. It needs only `libc`/`libdl`. |
@@ -102,5 +108,5 @@ Install it as `/system/bin/dada_memkiller_ctl` (`0755`, `root:shell`). Add
 6. Turn on **Disable cutout** and open an app in landscape. The app now draws over the punch-hole
    side. `cmd overlay list android` shows `[x] com.magicos.dada.cutoutoff`. Turn it off again.
 7. Tap **Dirty flash workaround**, check the popup, then tap **Not now**: nothing changes.
-   *Yes & reboot* empties `/data/system/package_cache` and the phone reboots;
+   *Yes & reboot* empties `/data/system/package_cache` and the phone reboots.
    `getprop sys.boot.reason` then reads `reboot,pkgclean`.
