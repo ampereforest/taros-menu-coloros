@@ -5,6 +5,8 @@ Builds the Kena's Spirit Staff entry into an unmodified MagicOS Settings.apk wit
 resources.arsc:
   * assembles the Kena smali sources into a new classes<N>.dex (N = first free index),
   * adds one `KenasSpiritStaffHelper.inject(this)` call to HwSystemDashboardFragment.onCreate,
+  * adds one `EdgeSound.play(this)` call to the edge-feedback path of HwSeekBar.W(Z)
+    (the uikit slider's limit haptic), so slider edges play a tick sound with the haptic,
   * keeps every other entry byte-identical (same compression), zipaligns (-P 16) and signs V2/V3.
 
 Usage:
@@ -30,6 +32,28 @@ ANCHOR = re.compile(
 )
 INJECT = ("\n    invoke-static {p0}, Lcom/android/settings/dada/KenasSpiritStaffHelper;->"
           "inject(Lcom/android/settings/HwSystemDashboardFragment;)V\n")
+SEEKBAR = "com/hihonor/uikit/hwseekbar/widget/HwSeekBar.smali"
+EDGE_CALL = "    invoke-static {p0}, Lcom/android/settings/dada/EdgeSound;->play(Landroid/view/View;)V\n"
+W_METHOD = re.compile(r"\.method private W\(Z\)V\n.*?\.end method", re.S)
+# W(Z) starts with `iget-boolean v0, p0, <edge-feedback-enabled flag>` + `if-nez v0, :label`;
+# the label opens the path that plays the limit haptic: the sound goes there, once per edge.
+EDGE_GATE = re.compile(r"    iget-boolean v0, p0, \S+:Z\n\s*if-nez v0, (:\w+)\n")
+
+
+def hook_seekbar(text: str) -> str:
+    m = W_METHOD.search(text)
+    if not m:
+        sys.exit("HwSeekBar.W(Z) not found")
+    body = m.group(0)
+    if EDGE_CALL in body:
+        sys.exit("HwSeekBar.W(Z) is already patched")
+    gate = EDGE_GATE.search(body)
+    if not gate:
+        sys.exit("HwSeekBar.W(Z) edge gate not found")
+    label = f"    {gate.group(1)}\n"
+    if body.count(label) != 1:
+        sys.exit("HwSeekBar.W(Z) edge label not unique")
+    return text[:m.start()] + body.replace(label, label + EDGE_CALL) + text[m.end():]
 
 
 def tool(name: str) -> str:
@@ -93,20 +117,30 @@ def main():
         work = Path(tmp)
         with zipfile.ZipFile(args.src_apk) as src:
             host_dex = dex_holding(src, DASHBOARD)
+            bar_dex = dex_holding(src, SEEKBAR)
             new_dex = next_dex_name(src)
-            (work / host_dex).write_bytes(src.read(host_dex))
+            for name in {host_dex, bar_dex}:
+                (work / name).write_bytes(src.read(name))
 
         run(["smali", "a", args.smali, "-o", work / new_dex])
-        run(["baksmali", "d", work / host_dex, "-o", work / "host_sm"])
-        frag = work / "host_sm" / DASHBOARD
-        text = frag.read_text()
-        if INJECT.strip() in text:
-            sys.exit("source APK is already patched")
-        patched, count = ANCHOR.subn(lambda m: m.group(1) + INJECT, text, count=1)
-        if count != 1:
-            sys.exit("HwSystemDashboardFragment.onCreate anchor not found")
-        frag.write_text(patched)
-        run(["smali", "a", work / "host_sm", "-o", work / "host_patched.dex"])
+        patched_dex = {}
+        for name in sorted({host_dex, bar_dex}):
+            sm = work / f"{name}_sm"
+            run(["baksmali", "d", work / name, "-o", sm])
+            if name == host_dex:
+                frag = sm / DASHBOARD
+                text = frag.read_text()
+                if INJECT.strip() in text:
+                    sys.exit("source APK is already patched")
+                text, count = ANCHOR.subn(lambda m: m.group(1) + INJECT, text, count=1)
+                if count != 1:
+                    sys.exit("HwSystemDashboardFragment.onCreate anchor not found")
+                frag.write_text(text)
+            if name == bar_dex:
+                bar = sm / SEEKBAR
+                bar.write_text(hook_seekbar(bar.read_text()))
+            patched_dex[name] = work / f"{name}.patched"
+            run(["smali", "a", sm, "-o", patched_dex[name]])
 
         unaligned = work / "unaligned.apk"
         signature = re.compile(r"META-INF/(MANIFEST\.MF|.*\.(SF|RSA|DSA|EC))$")
@@ -114,7 +148,7 @@ def main():
             for info in zin.infolist():
                 if signature.fullmatch(info.filename):
                     continue
-                data = (work / "host_patched.dex").read_bytes() if info.filename == host_dex \
+                data = patched_dex[info.filename].read_bytes() if info.filename in patched_dex \
                     else zin.read(info.filename)
                 zi = zipfile.ZipInfo(info.filename, date_time=info.date_time)
                 zi.compress_type = info.compress_type
@@ -135,7 +169,7 @@ def main():
         if idsig.exists():
             idsig.unlink()
         run([tool("apksigner"), "verify", args.out])
-    print(f"DONE {args.out} {args.out.stat().st_size} B (patched {host_dex}, added {new_dex})")
+    print(f"DONE {args.out} {args.out.stat().st_size} B (patched {', '.join(sorted(patched_dex))}, added {new_dex})")
 
 
 if __name__ == "__main__":

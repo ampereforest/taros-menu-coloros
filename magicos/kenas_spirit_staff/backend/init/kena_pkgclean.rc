@@ -1,0 +1,9 @@
+# Kena's Spirit Staff: dirty-flash workaround.
+# The page writes Settings.Global dada_pkgclean_request=1; a system-side helper sets the property.
+# init runs rm in the toolbox domain, which has no capabilities: run it as the directory owner (system).
+on property:sys.magicos.dada.pkgclean=1
+    exec - system system -- /system/bin/rm -rf /data/system/package_cache
+    mkdir /data/system/package_cache 0700 system system
+    restorecon_recursive /data/system/package_cache
+    setprop sys.magicos.dada.pkgclean 0
+    setprop sys.powerctl reboot,pkgclean

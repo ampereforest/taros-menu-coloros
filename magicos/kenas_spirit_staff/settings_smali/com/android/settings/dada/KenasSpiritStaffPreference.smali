@@ -256,6 +256,8 @@
 
     invoke-static {p1, v0}, Lzl/e;->e(Landroid/view/View;Ljava/lang/String;)Z
 
+    invoke-static {p1}, Lcom/android/settings/dada/EdgeSound;->play(Landroid/view/View;)V
+
     :cond_edge_done
     const-string v0, "persist.sys.dada.mem_killer_floor_mb"
 

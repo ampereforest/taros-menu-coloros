@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phase 5.8: runtime-toggleable cutout hide (toggled by MagicOSDadaBridge via OverlayManager.setEnabled) -->
+    <string name="config_mainBuiltInDisplayCutout"></string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation"></string>
+    <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
+</resources>
