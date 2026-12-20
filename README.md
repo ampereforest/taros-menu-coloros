@@ -27,6 +27,7 @@ Native COUI customization hub integrated into **Settings > Additional settings >
 | `settings/src/` | Complete Java sources for `TaroMenuFragment`, feature toggles, and Custom About Device Card |
 | `settings/stubs/` | Minimal compile-time Android/COUI stubs for standalone `javac` + `d8` builds |
 | `backend/` | Rootless native C one-shot helpers (`cos17_memkiller_ctl.c`, `cos17_dexopt_once.c`), `init` `.rc` triggers, SELinux CIL, and `services.jar` observer |
+| `magicos/kenas_spirit_staff/` | **Kena's Spirit Staff**: the Honor MagicOS port of the memory-killer control (Settings > System & updates), with smali sources, backend, builder and docs. See its [README](magicos/kenas_spirit_staff/README.md). |
 | `scripts/build_taros_menu.py` | End-to-end Python builder that patches stock `Settings.apk`, compiles Java sources, and outputs a 16 KB-aligned APK |
 
 ## Building

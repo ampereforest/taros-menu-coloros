@@ -1,0 +1,30 @@
+# Zero-loop, event-driven one-shot LMKD floor controller (triggered by persist.sys.dada.*)
+service dada_memkiller /system/bin/dada_memkiller_ctl
+    class late_start
+    user root
+    group root system readproc
+    seclabel u:r:dada_memkiller:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start dada_memkiller
+
+on property:persist.sys.dada.disable_mem_killer=1
+    write /proc/sys/vm/min_free_kbytes 4096
+    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/vfs_cache_pressure 150
+    start dada_memkiller
+
+on property:persist.sys.dada.disable_mem_killer=0
+    write /proc/sys/vm/min_free_kbytes 65536
+    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/vfs_cache_pressure 100
+    start dada_memkiller
+
+on property:persist.sys.dada.mem_killer_floor_mb=*
+    start dada_memkiller
+
+# Re-init lmkd from PID 1 init after dada_memkiller_ctl updates sys.lmk.minfree_levels
+on property:sys.lmk.minfree_levels=*
+    setprop lmkd.reinit 1
