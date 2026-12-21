@@ -16,6 +16,7 @@
 .field private mDivider:Landroid/view/View;
 .field private mEnabled:Z
 .field private mFloorMb:I
+.field private mLastStepMs:J
 .field private mSeekBar:Lcom/hihonor/uikit/hwseekbar/widget/HwSeekBar;
 .field private mSliderRow:Landroid/widget/LinearLayout;
 .field private mSummaryView:Landroid/widget/TextView;
@@ -205,7 +206,7 @@
 
 # virtual methods
 .method public a(Lcom/hihonor/uikit/hwseekbar/widget/HwSeekBar;IZ)V
-    .registers 6
+    .registers 10
 
     iget-boolean v0, p0, Lcom/android/settings/dada/KenasSpiritStaffPreference;->mUpdating:Z
 
@@ -249,7 +250,37 @@
 
     const/16 v0, 0x1f4
 
-    if-ne v1, v0, :cond_edge_done
+    if-eq v1, v0, :cond_edge_fire
+
+    # Dynamic step haptic: dt >= 120 ms -> soft discrete detent, dt < 120 ms -> light continuous tick
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v2
+
+    iget-wide v4, p0, Lcom/android/settings/dada/KenasSpiritStaffPreference;->mLastStepMs:J
+
+    sub-long v4, v2, v4
+
+    iput-wide v2, p0, Lcom/android/settings/dada/KenasSpiritStaffPreference;->mLastStepMs:J
+
+    const-wide/16 v2, 0x78
+
+    cmp-long v0, v4, v2
+
+    if-ltz v0, :cond_step_fast
+
+    const-string v0, "haptic.common.picker_light"
+
+    invoke-static {p1, v0}, Lzl/e;->e(Landroid/view/View;Ljava/lang/String;)Z
+
+    goto :cond_edge_done
+
+    :cond_step_fast
+    const-string v0, "haptic.common.tick"
+
+    invoke-static {p1, v0}, Lzl/e;->e(Landroid/view/View;Ljava/lang/String;)Z
+
+    goto :cond_edge_done
 
     :cond_edge_fire
     const-string v0, "haptic.common.slider_continue"
