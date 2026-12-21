@@ -18,14 +18,14 @@ rest of MagicOS Settings. The patch touches dex code only: `resources.arsc` is n
 - **Slider edge feedback**: reaching `0 MB` or `500 MB` with a finger plays
   `haptic.common.slider_continue`. This is the haptic the Honor framework `SeekBar` plays at its
   limits, so the edge feels the same as on the Display & brightness slider.
-  - The intermediate 50 MB steps stay silent.
+  - Intermediate 50 MB steps use `haptic.common.picker_light` for slow movement (at least 120 ms between steps) and `haptic.common.tick` for faster movement.
   - The haptic is skipped when *Haptic feedback* is turned off in Settings.
-  - Each edge plays a 110 ms chime through `EdgeSound` and `SoundPool`.
+  - Each edge plays a 100 ms chime through `EdgeSound` and `SoundPool`.
     Install `Dada_Slider_Edge.ogg` in `/system/media/audio/ui/` with mode 0644 and the system file label.
-    Generate it from your own 48 kHz system audio asset with the following command.
+    Generate it from the original system audio asset with the following command. The filtered chime has a -27.7 dB peak with the tested donor, approximately 6 dB quieter than the previous version.
 
     ```sh
-    ffmpeg -i InCallNotification.ogg -af "asetrate=60476,aresample=48000,atrim=duration=0.110,afade=t=in:d=0.005,afade=t=out:st=0.062:d=0.048,volume=0.55" -map_metadata -1 -c:a libvorbis -q:a 6 Dada_Slider_Edge.ogg
+    ffmpeg -i InCallNotification.ogg -af "lowpass=f=2400:p=2,atrim=duration=0.100,afade=t=in:st=0:d=0.012,afade=t=out:st=0.050:d=0.050,volume=-19.0dB" -map_metadata -1 -c:a libvorbis -q:a 6 Dada_Slider_Edge.ogg
     ```
     The sound follows the ringer mode: it is silent in vibrate and silent mode, and it plays at
     most once every 160 ms. The builder also hooks `HwSeekBar.W(Z)`, the uikit slider's limit
